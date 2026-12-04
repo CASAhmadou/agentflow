@@ -1,0 +1,30 @@
+[project]
+name = "agentflow-backend"
+version = "0.1.0"
+description = "AgentFlow — moteur (compilateur JSON -> LangGraph), outils Excel et fichiers, API FastAPI"
+readme = "../README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=1.0",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langchain-google-genai>=3.0",
+    "openpyxl>=3.1",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+groq = ["langchain-groq>=0.3"]
+ollama = ["langchain-ollama>=0.3"]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
